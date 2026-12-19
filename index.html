@@ -1,0 +1,1154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy"
+ content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>PORTAL Ω | Sensitive Operations</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#090e17;
+  --panel:#111b29;
+  --panel2:#162437;
+  --line:#293b50;
+  --text:#e1eaf3;
+  --muted:#8fa4b9;
+  --cyan:#55c9d9;
+  --green:#62d5a0;
+  --amber:#e7b45b;
+  --red:#ef7777;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:14px/1.55 system-ui,Segoe UI,sans-serif;
+}
+header {
+  padding:22px 28px;
+  background:#0d1725;
+  border-bottom:1px solid var(--line);
+}
+h1 {margin:0;font-size:23px;letter-spacing:2px}
+h2 {font-size:16px;margin:0 0 14px}
+h3 {font-size:13px;color:var(--cyan)}
+p {color:var(--muted)}
+small,.muted {color:var(--muted)}
+.topline {
+  display:flex;flex-wrap:wrap;
+  justify-content:space-between;gap:12px;
+}
+.status {
+  display:inline-block;
+  padding:4px 9px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+.warning {
+  margin:16px 0;
+  padding:13px;
+  border:1px solid #815e2e;
+  background:#302514;
+  color:#f1d29c;
+}
+.layout {
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  min-height:calc(100vh - 90px);
+}
+nav {
+  padding:20px 12px;
+  background:#0c1420;
+  border-right:1px solid var(--line);
+}
+nav button {
+  display:block;width:100%;text-align:left;
+  margin:4px 0;
+}
+main {padding:22px;min-width:0}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:17px;
+  margin-bottom:17px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px;
+}
+.metric {
+  padding:14px;
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:5px;
+}
+.metric strong {font-size:23px;display:block}
+button,input,select,textarea {
+  background:#17273a;
+  color:var(--text);
+  border:1px solid #40546c;
+  border-radius:4px;
+  padding:9px;
+  font:inherit;
+}
+button {cursor:pointer}
+button:hover {border-color:var(--cyan)}
+button:disabled {opacity:.4;cursor:not-allowed}
+input,select,textarea {width:100%;margin:5px 0 12px}
+textarea {min-height:110px;resize:vertical}
+label {display:block;color:var(--muted);font-size:12px}
+.primary {border-color:var(--cyan);color:var(--cyan)}
+.danger {border-color:var(--red);color:var(--red)}
+.success {color:var(--green)}
+.amber {color:var(--amber)}
+.hidden {display:none!important}
+pre {
+  overflow:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#080d14;
+  border:1px solid var(--line);
+  padding:12px;
+  color:#a9c7dc;
+  font-size:11px;
+}
+table {width:100%;border-collapse:collapse}
+td,th {
+  text-align:left;
+  padding:9px;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+}
+th {color:var(--cyan)}
+footer {
+  padding:20px;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+  font-size:11px;
+}
+#notice {min-height:25px;color:var(--amber)}
+@media(max-width:720px) {
+ .layout {grid-template-columns:1fr}
+ nav {border-right:0;border-bottom:1px solid var(--line)}
+ nav button {display:inline-block;width:auto}
+ main {padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="topline">
+  <div>
+   <h1>PORTAL Ω</h1>
+   <div class="muted">
+    OCTAL-ARK / CHRONOS / FSCP-Ω
+   </div>
+  </div>
+  <div>
+   <span class="status">SENSITIVE OPERATIONS</span>
+   <span class="status">OFFLINE MODE</span>
+   <span class="status" id="integrityStatus">INTEGRITY: INITIALIZING</span>
+  </div>
+ </div>
+</header>
+
+<div class="warning">
+ <strong>HANDLING NOTICE — NOT A CLASSIFIED SYSTEM</strong><br>
+ This prototype is not an accredited CUI environment.
+ Do not enter classified information, government-controlled
+ information, credentials, personal data, export-controlled
+ information, or other regulated material.
+ Local browser execution does not establish identity,
+ authorization, encryption at rest, or organizational compliance.
+</div>
+
+<div class="layout">
+
+<nav>
+ <h3>OPERATIONS</h3>
+ <button data-view="dashboard">01 / Dashboard</button>
+ <button data-view="identity">02 / Identity</button>
+ <button data-view="policy">03 / Policy Engine</button>
+ <button data-view="artifacts">04 / Artifacts</button>
+ <button data-view="provenance">05 / Provenance</button>
+ <button data-view="review">06 / Manifold Review</button>
+ <button data-view="audit">07 / Audit Journal</button>
+ <button data-view="boundaries">08 / Trust Boundaries</button>
+ <button data-view="governance">09 / Governance</button>
+ <button data-view="export">10 / Export</button>
+ <hr style="border-color:var(--line)">
+ <button class="danger" id="lockButton">LOCK SESSION</button>
+</nav>
+
+<main>
+
+<div id="notice" role="status" aria-live="polite"></div>
+
+<section id="dashboard" class="view">
+ <div class="panel">
+  <h2>Operational Overview</h2>
+  <p>
+   Security-oriented supervisory interface for the
+   OCTAL content fabric and FSCP-Ω operational framework.
+  </p>
+  <div class="grid">
+   <div class="metric">
+    <small>SESSION STATE</small>
+    <strong id="sessionState">LOCKED</strong>
+   </div>
+   <div class="metric">
+    <small>ARTIFACTS</small>
+    <strong id="artifactCount">0</strong>
+   </div>
+   <div class="metric">
+    <small>AUDIT EVENTS</small>
+    <strong id="auditCount">0</strong>
+   </div>
+   <div class="metric">
+    <small>POLICY DECISIONS</small>
+    <strong id="decisionCount">0</strong>
+   </div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>Security Posture</h2>
+  <table>
+   <tr><th>Control</th><th>Prototype status</th></tr>
+   <tr><td>Role-based policy checks</td><td>Local simulation</td></tr>
+   <tr><td>SHA-256 integrity hashing</td><td>Web Crypto dependent</td></tr>
+   <tr><td>Hash-chained audit events</td><td>Local session</td></tr>
+   <tr><td>Network communications</td><td>Disabled</td></tr>
+   <tr><td>External identity verification</td><td>Not implemented</td></tr>
+   <tr><td>Persistent encrypted storage</td><td>Not implemented</td></tr>
+   <tr><td>Post-quantum signatures</td><td>Not implemented</td></tr>
+   <tr><td>Independent security assessment</td><td>Not performed</td></tr>
+  </table>
+ </div>
+
+ <div class="panel">
+  <h2>Operating Principle</h2>
+  <p>
+   Authentication, authorization, integrity, confidentiality,
+   accuracy, and operational safety are independent properties.
+   Passing one check does not imply passing the others.
+  </p>
+ </div>
+</section>
+
+<section id="identity" class="view hidden">
+ <div class="panel">
+  <h2>Identity and Session Management</h2>
+  <p>
+   Demonstration identity selector. These roles are not
+   verified credentials and must never be used as proof
+   of real-world authorization.
+  </p>
+  <label>Demonstration identity</label>
+  <input id="operator" maxlength="64"
+   placeholder="Local operator identifier">
+  <label>Demonstration role</label>
+  <select id="role">
+   <option value="observer">Observer</option>
+   <option value="analyst">Analyst</option>
+   <option value="reviewer">Reviewer</option>
+   <option value="administrator">Administrator</option>
+  </select>
+  <button class="primary" id="startSession">
+   Start demonstration session
+  </button>
+  <button id="endSession">End session</button>
+  <p id="identitySummary">No active session.</p>
+ </div>
+
+ <div class="panel">
+  <h2>Identity architecture requirements</h2>
+  <ul>
+   <li>Unique individual accounts.</li>
+   <li>Multifactor authentication.</li>
+   <li>Central identity provider integration.</li>
+   <li>Account lifecycle and revocation.</li>
+   <li>Privileged access separation.</li>
+   <li>Session expiration and inactivity controls.</li>
+   <li>Authentication event logging.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="policy" class="view hidden">
+ <div class="panel">
+  <h2>FSCP-Ω Policy Engine</h2>
+  <p>
+   Every action is evaluated against the local policy
+   matrix before a decision is recorded.
+  </p>
+  <label>Requested operation</label>
+  <select id="operation">
+   <option value="read">Read artifact</option>
+   <option value="create">Create artifact</option>
+   <option value="review">Review artifact</option>
+   <option value="approve">Approve artifact</option>
+   <option value="export">Export audit metadata</option>
+   <option value="admin">Change policy</option>
+  </select>
+  <label>Information handling level</label>
+  <select id="level">
+   <option value="L0">L0 — Public</option>
+   <option value="L1">L1 — Internal</option>
+   <option value="L2">L2 — Sensitive</option>
+   <option value="L3">L3 — CUI designated</option>
+   <option value="CLASSIFIED">Classified</option>
+  </select>
+  <label>Purpose of operation</label>
+  <input id="purpose" maxlength="240"
+   placeholder="Document the operational purpose">
+  <button class="primary" id="evaluate">
+   Evaluate authorization
+  </button>
+  <pre id="policyResult">Awaiting policy evaluation.</pre>
+ </div>
+
+ <div class="panel">
+  <h2>Policy rules</h2>
+  <ul>
+   <li>Classified information is always denied.</li>
+   <li>Unverified L3/CUI handling is always denied.</li>
+   <li>Observer: public read only.</li>
+   <li>Analyst: public/internal read and creation.</li>
+   <li>Reviewer: read and review.</li>
+   <li>Administrator: local administrative operations.</li>
+   <li>Approval requires reviewer separation.</li>
+   <li>Missing purpose results in denial.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="artifacts" class="view hidden">
+ <div class="panel">
+  <h2>OCTAL Content Fabric</h2>
+  <p>
+   Create locally held demonstration artifacts.
+   Do not enter actual sensitive or regulated information.
+  </p>
+  <label>Artifact title</label>
+  <input id="artifactTitle" maxlength="100"
+   placeholder="Artifact identifier">
+  <label>Handling level</label>
+  <select id="artifactLevel">
+   <option value="L0">Public</option>
+   <option value="L1">Internal</option>
+   <option value="L2">Sensitive</option>
+  </select>
+  <label>Artifact contents</label>
+  <textarea id="artifactContent"
+   maxlength="5000"
+   placeholder="Use synthetic demonstration information only"></textarea>
+  <label>Reason for creation</label>
+  <input id="artifactPurpose" maxlength="240">
+  <button class="primary" id="createArtifact">
+   Validate and create artifact
+  </button>
+  <p id="artifactMessage"></p>
+ </div>
+ <div class="panel">
+  <h2>Artifact register</h2>
+  <div id="artifactList">No artifacts created.</div>
+ </div>
+</section>
+
+<section id="provenance" class="view hidden">
+ <div class="panel">
+  <h2>FSCP Provenance Fabric</h2>
+  <p>
+   Each artifact receives a content digest and a provenance
+   record. Hashes establish consistency with the hashed input,
+   not the truth or authority of that input.
+  </p>
+  <div id="provenanceList">No provenance records.</div>
+ </div>
+ <div class="panel">
+  <h2>Verification model</h2>
+  <pre>
+Artifact
+   |
+   +-- Artifact ID
+   +-- Schema version
+   +-- Handling level
+   +-- Content digest
+   +-- Creation timestamp
+   +-- Creator identifier
+   +-- Parent artifact references
+   +-- Policy decision reference
+   |
+   v
+Provenance record
+   |
+   +-- SHA-256 digest
+   +-- Audit sequence
+   +-- Previous audit digest
+   +-- Current audit digest
+  </pre>
+ </div>
+</section>
+
+<section id="review" class="view hidden">
+ <div class="panel">
+  <h2>Three-Seat Manifold Review</h2>
+  <p>
+   Review workflow derived from the three-vote architecture.
+   A fourth meta-representative supervises policy consistency.
+  </p>
+  <div class="grid">
+   <div class="metric">SEAT 1<br><strong>Reviewer A</strong></div>
+   <div class="metric">SEAT 2<br><strong>Reviewer B</strong></div>
+   <div class="metric">SEAT 3<br><strong>Reviewer C</strong></div>
+   <div class="metric">META SEAT<br><strong>Supervisor</strong></div>
+  </div>
+  <p>
+   This prototype does not establish independent identities
+   or a cryptographically verified quorum.
+  </p>
+  <label>Review reference</label>
+  <input id="reviewReference" maxlength="100">
+  <label>Review outcome</label>
+  <select id="reviewOutcome">
+   <option value="pending">Pending</option>
+   <option value="accept">Recommend acceptance</option>
+   <option value="reject">Recommend rejection</option>
+   <option value="escalate">Escalate</option>
+  </select>
+  <label>Reason</label>
+  <textarea id="reviewReason" maxlength="1000"></textarea>
+  <button class="primary" id="recordReview">
+   Record review recommendation
+  </button>
+  <p class="amber">
+   Recommendations are not final approvals or release authority.
+  </p>
+ </div>
+</section>
+
+<section id="audit" class="view hidden">
+ <div class="panel">
+  <h2>Immutable-Intent Audit Journal</h2>
+  <p>
+   Sequential hash chaining detects modification within
+   the current journal when the chain is independently
+   verified. The in-memory journal is not tamper-proof.
+  </p>
+  <button id="verifyAudit" class="primary">
+   Verify audit chain
+  </button>
+  <button id="clearAudit" class="danger">
+   Reset demonstration session
+  </button>
+  <p id="auditVerification"></p>
+  <div id="auditList"></div>
+ </div>
+</section>
+
+<section id="boundaries" class="view hidden">
+ <div class="panel">
+  <h2>Trust Boundary Architecture</h2>
+  <pre>
+                OPERATOR
+                    |
+                    v
+          IDENTITY / AUTHORITY
+                    |
+                    v
+            FSCP-Ω POLICY
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+    APPLICATION CORE    REVIEW CONTROL
+          |                   |
+          +---------+---------+
+                    |
+                    v
+             OCTAL CONTENT
+                    |
+          +---------+---------+
+          |                   |
+          v                   v
+      PROVENANCE         AUDIT JOURNAL
+          |                   |
+          +---------+---------+
+                    |
+                    v
+             LOCAL SESSION
+  </pre>
+  <h3>Enforced prototype boundaries</h3>
+  <ul>
+   <li>Remote connections blocked by CSP.</li>
+   <li>Classified and CUI-designated handling denied.</li>
+   <li>Purpose required for policy decisions.</li>
+   <li>Local audit events generated for actions.</li>
+   <li>Artifact content remains in session memory.</li>
+  </ul>
+ </div>
+ <div class="panel">
+  <h2>Production boundary requirements</h2>
+  <ul>
+   <li>Dedicated protected system environment.</li>
+   <li>Network segmentation and boundary monitoring.</li>
+   <li>Managed endpoints and device security.</li>
+   <li>Approved cryptographic implementations.</li>
+   <li>Encrypted storage and managed key lifecycle.</li>
+   <li>Centralized, independently protected logging.</li>
+   <li>Backup, recovery and incident response.</li>
+   <li>Continuous vulnerability management.</li>
+  </ul>
+ </div>
+</section>
+
+<section id="governance" class="view hidden">
+ <div class="panel">
+  <h2>Governance and Compliance Mapping</h2>
+  <table>
+   <tr><th>Domain</th><th>Design requirement</th></tr>
+   <tr><td>Access control</td><td>Individual accounts and least privilege</td></tr>
+   <tr><td>Authentication</td><td>MFA and managed identity</td></tr>
+   <tr><td>Audit</td><td>Protected centralized event records</td></tr>
+   <tr><td>Configuration</td><td>Approved baselines and change control</td></tr>
+   <tr><td>Incident response</td><td>Detection, containment and reporting</td></tr>
+   <tr><td>Maintenance</td><td>Controlled software and system updates</td></tr>
+   <tr><td>Media protection</td><td>Controlled storage and sanitization</td></tr>
+   <tr><td>Personnel</td><td>Authorized users and termination procedures</td></tr>
+   <tr><td>Physical protection</td><td>Controlled facility and device access</td></tr>
+   <tr><td>Risk assessment</td><td>Documented assessments and mitigation</td></tr>
+   <tr><td>System protection</td><td>Boundary defense and monitoring</td></tr>
+  </table>
+  <p>
+   Reference: NIST SP 800-171 Rev. 3 and SP 800-171A Rev. 3.
+   This table is a design checklist, not a control assessment
+   or compliance determination.
+  </p>
+ </div>
+</section>
+
+<section id="export" class="view hidden">
+ <div class="panel">
+  <h2>Controlled Audit Export</h2>
+  <p>
+   Exports only audit metadata, policy decisions and
+   integrity information. Artifact content is excluded.
+  </p>
+  <button id="exportAudit" class="primary">
+   Export audit metadata JSON
+  </button>
+  <button id="exportManifest">
+   Export artifact manifest
+  </button>
+  <p class="amber">
+   An exported file is outside this browser's security boundary.
+   Protect it according to its actual information content.
+  </p>
+ </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+ PORTAL Ω / OCTAL-ARK / CHRONOS<br>
+ FSCP-Ω Sensitive Operations Prototype / Version 1.0<br>
+ Offline demonstration only. No accreditation, certification,
+ formal CUI authorization, or classified processing.
+</footer>
+
+<script>
+"use strict";
+
+/* ============================================
+   PORTAL Ω — SENSITIVE OPERATIONS EDITION
+   Offline local demonstration architecture
+   ============================================ */
+
+const VERSION = "1.0";
+const POLICY_VERSION = "FSCP-OMEGA-POLICY-1.0";
+
+const state = {
+  session:null,
+  artifacts:[],
+  audit:[],
+  decisions:[],
+  reviews:[],
+  locked:true,
+  sequence:0
+};
+
+const $ = id => document.getElementById(id);
+
+function notice(message) {
+  $("notice").textContent = message;
+}
+
+function timestamp() {
+  return new Date().toISOString();
+}
+
+function randomId() {
+  if (!crypto || !crypto.getRandomValues)
+    throw new Error("Secure random generator unavailable.");
+
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes,b =>
+    b.toString(16).padStart(2,"0")).join("");
+}
+
+async function digest(value) {
+  if (!crypto || !crypto.subtle)
+    throw new Error("Web Crypto unavailable. Use a supported secure browser context.");
+
+  const bytes = new TextEncoder().encode(value);
+  const hash = await crypto.subtle.digest("SHA-256",bytes);
+
+  return Array.from(new Uint8Array(hash),
+    b => b.toString(16).padStart(2,"0")).join("");
+}
+
+function canonical(value) {
+  if (value === null || typeof value !== "object")
+    return JSON.stringify(value);
+
+  if (Array.isArray(value))
+    return "[" + value.map(canonical).join(",") + "]";
+
+  return "{" + Object.keys(value).sort().map(
+    k => JSON.stringify(k)+":"+canonical(value[k])
+  ).join(",") + "}";
+}
+
+function requireSession() {
+  if (!state.session || state.locked)
+    throw new Error("Session locked. Operation denied.");
+}
+
+function permitted(role,operation,level) {
+  if (level === "CLASSIFIED" || level === "L3")
+    return false;
+
+  const rules = {
+    observer: {
+      read:["L0"]
+    },
+    analyst: {
+      read:["L0","L1"],
+      create:["L0","L1"]
+    },
+    reviewer: {
+      read:["L0","L1","L2"],
+      review:["L0","L1","L2"]
+    },
+    administrator: {
+      read:["L0","L1","L2"],
+      create:["L0","L1","L2"],
+      review:["L0","L1","L2"],
+      export:["L0","L1","L2"],
+      admin:["L0","L1","L2"]
+    }
+  };
+
+  return Boolean(
+    rules[role] &&
+    rules[role][operation] &&
+    rules[role][operation].includes(level)
+  );
+}
+
+async function appendAudit(event) {
+  const previous = state.audit.length
+    ? state.audit[state.audit.length-1].hash
+    : "GENESIS";
+
+  const record = {
+    sequence:++state.sequence,
+    timestamp:timestamp(),
+    actor:state.session?.operator || "SYSTEM",
+    event,
+    previous
+  };
+
+  record.hash = await digest(canonical(record));
+  state.audit.push(record);
+
+  render();
+  return record;
+}
+
+async function decision(operation,level,purpose) {
+  requireSession();
+
+  const validPurpose = purpose.trim().length >= 8;
+  const allowed = validPurpose &&
+    permitted(state.session.role,operation,level);
+
+  const result = {
+    id:randomId(),
+    operation,
+    level,
+    purpose:purpose.trim(),
+    actor:state.session.operator,
+    role:state.session.role,
+    policy:POLICY_VERSION,
+    time:timestamp(),
+    decision:allowed ? "ALLOW" : "DENY",
+    reasons:[]
+  };
+
+  if (!validPurpose)
+    result.reasons.push("Insufficient operational justification.");
+
+  if (level === "CLASSIFIED")
+    result.reasons.push("Classified information prohibited.");
+
+  if (level === "L3")
+    result.reasons.push("CUI-designated handling not enabled.");
+
+  if (!permitted(state.session.role,operation,level))
+    result.reasons.push("Role or information-level restriction.");
+
+  state.decisions.push(result);
+  await appendAudit({
+    type:"POLICY_DECISION",
+    decision:result
+  });
+
+  return result;
+}
+
+function showView(id) {
+  document.querySelectorAll(".view").forEach(
+    section => section.classList.add("hidden")
+  );
+
+  $(id).classList.remove("hidden");
+}
+
+document.querySelectorAll("[data-view]").forEach(button => {
+  button.addEventListener("click",() => {
+    showView(button.dataset.view);
+  });
+});
+
+async function startSession() {
+  const operator = $("operator").value.trim();
+  const role = $("role").value;
+
+  if (!operator) {
+    notice("An operator identifier is required.");
+    return;
+  }
+
+  state.session = {
+    operator,
+    role,
+    started:timestamp(),
+    id:randomId(),
+    mode:"SIMULATED"
+  };
+
+  state.locked = false;
+
+  await appendAudit({
+    type:"SESSION_START",
+    role,
+    identity:operator,
+    authentication:"SIMULATED_NOT_VERIFIED"
+  });
+
+  notice("Demonstration session started. Identity is not verified.");
+  render();
+}
+
+async function endSession() {
+  if (state.session)
+    await appendAudit({type:"SESSION_END"});
+
+  state.session = null;
+  state.locked = true;
+  notice("Session ended.");
+  render();
+}
+
+$("startSession").addEventListener("click",() => {
+  startSession().catch(e => notice(e.message));
+});
+
+$("endSession").addEventListener("click",() => {
+  endSession().catch(e => notice(e.message));
+});
+
+$("lockButton").addEventListener("click",() => {
+  endSession().catch(e => notice(e.message));
+});
+
+$("evaluate").addEventListener("click",async () => {
+  try {
+    const result = await decision(
+      $("operation").value,
+      $("level").value,
+      $("purpose").value
+    );
+
+    $("policyResult").textContent =
+      JSON.stringify(result,null,2);
+
+    notice("Policy decision recorded: "+result.decision);
+  } catch(e) {
+    notice(e.message);
+  }
+});
+
+$("createArtifact").addEventListener("click",async () => {
+  try {
+    requireSession();
+
+    const title = $("artifactTitle").value.trim();
+    const content = $("artifactContent").value;
+    const level = $("artifactLevel").value;
+    const purpose = $("artifactPurpose").value;
+
+    if (!title || !content)
+      throw new Error("Title and contents are required.");
+
+    const result = await decision("create",level,purpose);
+
+    if (result.decision !== "ALLOW")
+      throw new Error("Creation denied by policy.");
+
+    const artifact = {
+      id:randomId(),
+      version:VERSION,
+      title,
+      level,
+      digest:await digest(content),
+      length:content.length,
+      creator:state.session.operator,
+      created:timestamp(),
+      policy:POLICY_VERSION,
+      content
+    };
+
+    artifact.provenance = await digest(canonical({
+      id:artifact.id,
+      digest:artifact.digest,
+      creator:artifact.creator,
+      created:artifact.created,
+      policy:artifact.policy
+    }));
+
+    state.artifacts.push(artifact);
+
+    await appendAudit({
+      type:"ARTIFACT_CREATED",
+      artifactId:artifact.id,
+      artifactDigest:artifact.digest,
+      level:artifact.level
+    });
+
+    $("artifactMessage").textContent =
+      "Artifact created. Digest: "+artifact.digest;
+
+    $("artifactContent").value = "";
+    notice("Artifact created and journaled.");
+    render();
+
+  } catch(e) {
+    $("artifactMessage").textContent = e.message;
+    notice(e.message);
+  }
+});
+
+$("recordReview").addEventListener("click",async () => {
+  try {
+    requireSession();
+
+    const reference = $("reviewReference").value.trim();
+    const reason = $("reviewReason").value.trim();
+    const outcome = $("reviewOutcome").value;
+
+    if (!reference || reason.length < 8)
+      throw new Error("Review reference and justification required.");
+
+    const result = await decision("review","L2",reason);
+
+    if (result.decision !== "ALLOW")
+      throw new Error("Review denied.");
+
+    const review = {
+      id:randomId(),
+      reference,
+      outcome,
+      reason,
+      reviewer:state.session.operator,
+      role:state.session.role,
+      time:timestamp(),
+      status:"RECOMMENDATION_ONLY"
+    };
+
+    state.reviews.push(review);
+
+    await appendAudit({
+      type:"REVIEW_RECOMMENDATION",
+      review
+    });
+
+    notice("Review recommendation recorded.");
+    render();
+
+  } catch(e) {
+    notice(e.message);
+  }
+});
+
+async function verifyAudit() {
+  let previous = "GENESIS";
+
+  for (const record of state.audit) {
+    if (record.previous !== previous)
+      return false;
+
+    const copy = {...record};
+    delete copy.hash;
+
+    if (await digest(canonical(copy)) !== record.hash)
+      return false;
+
+    previous = record.hash;
+  }
+
+  return true;
+}
+
+$("verifyAudit").addEventListener("click",async () => {
+  try {
+    const valid = await verifyAudit();
+
+    $("auditVerification").textContent =
+      valid ? "CHAIN VALID — SESSION RECORDS CONSISTENT"
+            : "INTEGRITY FAILURE — CHAIN MISMATCH";
+
+    $("auditVerification").className =
+      valid ? "success" : "danger";
+
+  } catch(e) {
+    notice(e.message);
+  }
+});
+
+$("clearAudit").addEventListener("click",async () => {
+  if (!confirm(
+    "Destroy all demonstration records in this session?"
+  )) return;
+
+  state.session = null;
+  state.artifacts = [];
+  state.audit = [];
+  state.decisions = [];
+  state.reviews = [];
+  state.sequence = 0;
+  state.locked = true;
+
+  render();
+  notice("Demonstration records reset.");
+});
+
+$("exportAudit").addEventListener("click",async () => {
+  try {
+    requireSession();
+
+    const result = await decision(
+      "export","L1","Export audit metadata for review"
+    );
+
+    if (result.decision !== "ALLOW")
+      throw new Error("Export denied.");
+
+    const payload = {
+      schema:"FSCP-OMEGA-AUDIT-1",
+      version:VERSION,
+      generated:timestamp(),
+      audit:state.audit,
+      decisions:state.decisions,
+      reviews:state.reviews.map(r => ({
+        id:r.id,
+        reference:r.reference,
+        outcome:r.outcome,
+        reviewer:r.reviewer,
+        time:r.time,
+        status:r.status
+      }))
+    };
+
+    download(
+      JSON.stringify(payload,null,2),
+      "portal-omega-audit.json",
+      "application/json"
+    );
+
+    await appendAudit({type:"AUDIT_EXPORT"});
+
+  } catch(e) {
+    notice(e.message);
+  }
+});
+
+$("exportManifest").addEventListener("click",async () => {
+  try {
+    requireSession();
+
+    const result = await decision(
+      "export","L1","Export artifact metadata manifest"
+    );
+
+    if (result.decision !== "ALLOW")
+      throw new Error("Manifest export denied.");
+
+    const manifest = {
+      schema:"FSCP-OMEGA-MANIFEST-1",
+      generated:timestamp(),
+      artifacts:state.artifacts.map(a => ({
+        id:a.id,
+        title:a.title,
+        level:a.level,
+        digest:a.digest,
+        length:a.length,
+        creator:a.creator,
+        created:a.created,
+        provenance:a.provenance
+      }))
+    };
+
+    download(
+      JSON.stringify(manifest,null,2),
+      "portal-omega-manifest.json",
+      "application/json"
+    );
+
+    await appendAudit({type:"MANIFEST_EXPORT"});
+
+  } catch(e) {
+    notice(e.message);
+  }
+});
+
+function download(content,name,type) {
+  const blob = new Blob([content],{type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = name;
+  a.click();
+
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+function safe(value) {
+  return String(value).replace(/[&<>"']/g,c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function render() {
+  $("sessionState").textContent =
+    state.session ? "ACTIVE / DEMO" : "LOCKED";
+
+  $("artifactCount").textContent = state.artifacts.length;
+  $("auditCount").textContent = state.audit.length;
+  $("decisionCount").textContent = state.decisions.length;
+
+  $("identitySummary").textContent = state.session
+    ? state.session.operator+" / "+state.session.role+
+      " / SIMULATED"
+    : "No active session.";
+
+  $("integrityStatus").textContent =
+    "INTEGRITY: "+(state.audit.length ? "CHAINED" : "INITIALIZED");
+
+  $("artifactList").innerHTML =
+    state.artifacts.length
+      ? state.artifacts.map(a =>
+        `<div class="metric">
+          <strong>${safe(a.title)}</strong>
+          <small>${safe(a.id)}</small>
+          <p>Level: ${safe(a.level)}</p>
+          <p>SHA-256: ${safe(a.digest)}</p>
+          <p>Provenance: ${safe(a.provenance)}</p>
+        </div>`
+      ).join("")
+      : "No artifacts created.";
+
+  $("provenanceList").innerHTML =
+    state.artifacts.length
+      ? state.artifacts.map(a =>
+        `<div class="metric">
+          <strong>${safe(a.title)}</strong>
+          <p>Artifact: ${safe(a.id)}</p>
+          <p>Content digest: ${safe(a.digest)}</p>
+          <p>Provenance digest: ${safe(a.provenance)}</p>
+        </div>`
+      ).join("")
+      : "No provenance records.";
+
+  $("auditList").innerHTML =
+    "<table><tr><th>#</th><th>Time</th><th>Actor</th>"+
+    "<th>Event</th><th>Hash</th></tr>"+
+    state.audit.slice().reverse().map(r =>
+      `<tr>
+        <td>${r.sequence}</td>
+        <td>${safe(r.timestamp)}</td>
+        <td>${safe(r.actor)}</td>
+        <td>${safe(r.event.type)}</td>
+        <td>${safe(r.hash.slice(0,18))}...</td>
+      </tr>`
+    ).join("")+"</table>";
+}
+
+/* Fail closed if required cryptographic primitives
+   are unavailable. No substitute hash is permitted. */
+
+async function initialize() {
+  if (!window.crypto ||
+      !window.crypto.subtle ||
+      !window.crypto.getRandomValues) {
+    notice("CRYPTOGRAPHIC API UNAVAILABLE — PROTECTED ACTIONS DISABLED.");
+    return;
+  }
+
+  try {
+    await digest("PORTAL-OMEGA-SELF-TEST");
+    $("integrityStatus").textContent =
+      "INTEGRITY: CRYPTO AVAILABLE";
+    notice("Local cryptographic self-test passed.");
+  } catch(e) {
+    notice("INITIALIZATION FAILURE: "+e.message);
+  }
+
+  render();
+}
+
+initialize();
+
+</script>
+</body>
+</html>
